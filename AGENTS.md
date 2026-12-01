@@ -11,6 +11,7 @@
 * NEVER modify a JPA `@Entity` field, table name, column definition, or relationship constraint without adding a corresponding Liquibase migration file.
 * Migration files must be created in `terrakube/api/src/main/resources/db/changelog/local/changelog-<version>-<feature>.xml`.
 * Every new migration file MUST be registered in `terrakube/api/src/main/resources/db/changelog/changelog.xml` using `<include file="/db/changelog/local/changelog-....xml"/>`.
+* Whenever an Elide `@Entity` or Liquibase schema migration changes, regenerate `ui/src/domain/generated/resource-model.json` using `ResourceModelExportTest` (see `.agents/skills/terrakube-elide-api/SKILL.md`).
 
 ## 3. Go client library (`terrakube-go`)
 * The `terrakube-go` client library must be developed in `terrakube-go`.
